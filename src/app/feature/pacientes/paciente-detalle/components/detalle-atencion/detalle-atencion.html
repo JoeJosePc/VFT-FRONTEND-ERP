@@ -1,0 +1,350 @@
+<div class="bg-[#f7f9fb] rounded-xl p-4 flex flex-col gap-2 mt-4">
+    <div class="flex items-center gap-2 mb-2">
+        <img src="imagenes/iconos/marca-de-la-senal.webp" alt="Icono Detalle" class="w-5 h-5" />
+        <span class="text-[#5dc3b7] font-semibold text-base">Detalle de cita</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2  gap-2 text-xs text-slate-700 font-semibold mb-1">
+        <div>
+            <span class="text-slate-700">Fecha y hora de inicio: </span>
+            <span class="font-normal">{{atencionSeleccionada()?.fechaInicio |appFechaTexto}}</span>
+        </div>
+        <div>
+            <span class="text-slate-700">Fecha y hora de fin: </span>
+            @if (atencionSeleccionada()?.fechaFin) {
+            <span class="font-normal">{{atencionSeleccionada()?.fechaFin | appFechaTexto}}</span>
+
+            }@else{
+            <span class="font-normal">Atención no culminada</span>
+
+            }
+        </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Servicio</div>
+            <div class="text-slate-700 text-xs">{{atencionSeleccionada()?.preInfo?.servicio}}</div>
+        </div>
+        <div>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Sesión</div>
+            @if (atencionSeleccionada()?.preInfo?.totalSesiones! > 0) {
+            <div class="text-slate-700 text-xs">{{atencionSeleccionada()?.preInfo?.numeroSesionesAtendidas + ' de ' +
+                atencionSeleccionada()?.preInfo?.totalSesiones}}</div>
+            }@else {
+            <div class="text-slate-700 text-xs">Paquete Simple</div>
+            }
+        </div>
+        <div>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Fisioterapista
+            </div>
+            <div class="text-slate-700 text-xs">{{atencionSeleccionada()?.terapeuta?.nombreCompleto}} CTMP: {{
+                atencionSeleccionada()?.terapeuta?.ctmp || 'no encontrado'}}</div>
+        </div>
+    </div>
+</div>
+@if (atencionSeleccionada()?.alta?.generar === true) {
+
+<div class="bg-[#f7f9fb] rounded-xl p-4 flex flex-col gap-2 mt-4">
+    <div class="flex items-center gap-2 mb-2">
+        <img src="imagenes/iconos/terapia-fisica.webp" alt="Icono Alta" class="w-5 h-5" />
+        <span class="text-[#5dc3b7] font-semibold text-base">Alta y Recomendaciones</span>
+    </div>
+    <div class="text-xs text-slate-700 font-semibold mb-1">
+        <span class="text-slate-700">Fecha y hora: </span>
+        <span class="font-normal">{{atencionSeleccionada()?.fechaFin | appFechaTexto}}</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Condición al
+                alta</div>
+            @if (atencionSeleccionada()?.alta?.condicionCode === null) {
+            <p class="text-slate-700 text-xs">No registrada</p>
+            }@else {
+            <div class="font-normal text-sm" [innerHTML]="atencionSeleccionada()?.alta?.condicionLabel | appSafeHtml">
+            </div>
+
+            }
+        </div>
+        <div>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Recomendaciones
+                /
+                Indicaciones finales</div>
+            @if (atencionSeleccionada()?.alta?.recomendaciones === null) {
+            <p class="text-slate-700 text-xs">No registradas</p>
+            }@else {
+            <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                [innerHTML]="atencionSeleccionada()?.alta?.recomendaciones | appSafeHtml"></div>
+
+            }
+        </div>
+        <div>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Fisioterapista
+            </div>
+            <p class="text-slate-700 text-xs">{{atencionSeleccionada()?.terapeuta?.nombreCompleto}} CTMP: {{
+                atencionSeleccionada()?.terapeuta?.ctmp || 'no encontrado'}}</p>
+        </div>
+    </div>
+</div>
+}
+<div class="grid grid-cols-1 sm:grid-cols-2">
+
+    <div class="bg-[#f7f9fb] rounded-xl p-4 flex flex-col gap-2 mt-4 w-full">
+        <div class="flex items-center gap-2 mb-2">
+            <img src="imagenes/iconos/informe-medico-solid.webp" alt="Icono Anamnesis" class="w-5 h-5" />
+            <span class="text-[#5dc3b7] font-semibold text-base">Anamnesis</span>
+        </div>
+        <div>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Realiza
+                actividad
+                física</div>
+            <p class="text-slate-700 text-xs mb-2">{{atencionSeleccionada()?.anamnesis?.realizaActividadFisica ? 'SI' :
+                'NO'}}
+            </p>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Nivel actividad
+                física</div>
+            <p class="text-slate-700 text-xs mb-2">
+                @if (atencionSeleccionada()?.anamnesis?.nivelActividad === null) {
+                No realiza actividad física
+                } @else {
+                {{ atencionSeleccionada()?.anamnesis?.nivelActividad }}
+                }
+            </p>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Tipo de
+                actividad
+                física</div>
+            <p class="text-slate-700 text-xs mb-2">
+                @if (atencionSeleccionada()?.anamnesis?.actividades === null) {
+                No se ha seleccionado actividades fisicas
+                }@else {
+                @for (item of atencionSeleccionada()?.anamnesis?.actividades; track $index) {
+            <p>{{ item.code }} - {{item.detalle}}</p>
+            }
+            }
+            </p>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Síntomas</div>
+            <p class="text-slate-700 text-xs mb-2">
+                @if (atencionSeleccionada()?.anamnesis?.sintomas === null) {
+                No se ha seleccionado sintomas
+                }@else{
+                @for (item of atencionSeleccionada()?.anamnesis?.sintomas; track $index) {
+            <p>{{ item.code }} - {{item.detalle}}</p>
+            }
+            }
+            </p>
+            <div class="bg-[#5a6e87] text-white rounded-sm px-2 py-1 text-xs font-semibold w-full mb-1">Relato
+                cronológico</div>
+            <div class="text-slate-700 text-xs wrap-break-word  overflow-wrap-anywhere"
+                [innerHTML]="atencionSeleccionada()?.anamnesis?.relatoCronologico || 'Sin información' | appSafeHtml">
+            </div>
+
+        </div>
+    </div>
+
+    <div>
+        <p-accordion [value]="['0','1']" [multiple]="true">
+            <p-accordion-panel value="0">
+                <p-accordion-header>
+                    <ng-template #toggleicon let-active="active">
+                        @if (active) {
+                        <i class="pi pi-minus"></i>
+                        } @else {
+                        <i class="pi pi-plus"></i>
+                        }
+                    </ng-template>
+                    <span class="flex items-center gap-2 w-full">
+                        <img src="imagenes/iconos/especificacion.webp" alt="Icono Evaluación" class="w-4 h-4" />
+                        <span class="font-bold whitespace-nowrap text-[#58697F]">Evaluación</span>
+                    </span>
+                </p-accordion-header>
+                <p-accordion-content>
+                    <div class="grid grid-cols-1 sm:grid-cols-2">
+                        <div>
+                            <span class="font-bold text-sm">Region Afectada</span>
+                            @if (atencionSeleccionada()?.evaluacion?.regiones === null) {
+                            <p class="font-normal text-sm">No se ha seleccionado regiones afectadas</p>
+                            }@else {
+                            @for (item of atencionSeleccionada()?.evaluacion?.regiones; track $index) {
+                            <p class="font-normal text-sm">{{ item.label }} - {{item.detalle}}</p>
+                            }
+                            }
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">Dolor(EVA 0-10)</span>
+                            <p class="font-normal text-sm"> {{atencionSeleccionada()?.evaluacion?.evaValor || 'No se ha seleccionado'}}</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">Diagnóstico Médico</span>
+                            <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                                [innerHTML]="atencionSeleccionada()?.evaluacion?.diagnosticoMedico || 'Sin información' | appSafeHtml">
+                            </div>
+
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">Descripción</span>
+                            <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                                [innerHTML]="atencionSeleccionada()?.evaluacion?.evaDescripcion || 'Sin información' |appSafeHtml">
+                            </div>
+
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">Diagnóstico Fisioterapéutico</span>
+                            <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                                [innerHTML]="atencionSeleccionada()?.evaluacion?.diagnosticoFisio || 'Sin información' | appSafeHtml">
+                            </div>
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">CIE</span>
+                            <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                                [innerHTML]="atencionSeleccionada()?.evaluacion?.cie || 'Sin información' | appSafeHtml">
+                            </div>
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">Test Funcionales Utilizados</span>
+                            @if (atencionSeleccionada()?.evaluacion?.tests === null) {
+                            <p class="font-normal text-sm">No se ha seleccionado test de evaluacion</p>
+
+                            }@else {
+                            @for (item of atencionSeleccionada()?.evaluacion?.tests; track $index) {
+                            <p class="font-normal text-sm">{{ item.label }} - {{item.detalle}}</p>
+                            }
+                            }
+                        </div>
+
+                    </div>
+                </p-accordion-content>
+            </p-accordion-panel>
+
+            <p-accordion-panel value="1">
+                <p-accordion-header>
+                    <ng-template #toggleicon let-active="active">
+                        @if (active) {
+                        <i class="pi pi-minus"></i>
+                        } @else {
+                        <i class="pi pi-plus"></i>
+                        }
+                    </ng-template>
+                    <span class="flex items-center gap-2 w-full">
+                        <img src="imagenes/iconos/prescripcion.webp" alt="Icono Evaluación" class="w-4 h-4" />
+
+                        <span class="font-bold whitespace-nowrap text-[#58697F]">Tratamiento</span>
+                    </span>
+                </p-accordion-header>
+                <p-accordion-content>
+                    <div class="grid grid-cols-1">
+                        <div>
+                            <span class="font-bold text-sm">Técnica</span>
+                            @for (item of atencionSeleccionada()?.evaluacion?.tratamiento?.tipos; track $index) {
+                            <p class="font-normal text-sm">{{ item.label }}</p>
+                            }
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">Tratamiento Aplicado</span>
+                            <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                                [innerHTML]="atencionSeleccionada()?.evaluacion?.tratamiento?.prescripcion || 'Sin información' | appSafeHtml">
+                            </div>
+
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm">Observaciones - Cambios clínicos</span>
+                            <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                                [innerHTML]="atencionSeleccionada()?.evaluacion?.tratamiento?.observaciones || 'Sin información' | appSafeHtml">
+                            </div>
+
+                        </div>
+                    </div>
+                </p-accordion-content>
+            </p-accordion-panel>
+
+        </p-accordion>
+    </div>
+
+
+
+</div>
+@if (atencionSeleccionada()?.sesiones?.length! > 0) {
+
+
+<div class="grid grid-cols-1  gap-2">
+    <div class="flex items-center gap-2 mb-2 mt-4">
+        <img src="imagenes/iconos/informe-medico-solid.webp" alt="Icono Anamnesis" class="w-5 h-5" />
+        <span class="text-[#5dc3b7] font-semibold text-base">Sesiones</span>
+    </div>
+    <p-accordion>
+        @for (item of atencionSeleccionada()?.sesiones; track $index) {
+        <p-accordion-panel [value]="$index.toString()">
+            <p-accordion-header>
+                <ng-template #toggleicon let-active="active">
+                    @if (active) {
+                    <i class="pi pi-minus"></i>
+                    } @else {
+                    <i class="pi pi-plus"></i>
+                    }
+                </ng-template>
+                <span class="flex items-center gap-2 w-full">
+                    <img src="imagenes/iconos/especificacion.webp" alt="Icono Evaluación" class="w-4 h-4" />
+                    <span class="font-bold whitespace-nowrap text-[#58697F]">Atención: {{item.fechaInicio |
+                        appFechaTexto}}</span>
+                </span>
+            </p-accordion-header>
+            <p-accordion-content>
+                <div class="grid grid-cols-1 sm:grid-cols-2">
+                    <div>
+                        <span class="font-bold text-sm">Terapeuta</span>
+                        <p class="font-normal text-sm"> {{item?.terapeuta?.nombreCompleto}}</p>
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Fecha Fin</span>
+                        @if (item?.fechaFin != null) {
+                        <p class="font-normal text-sm"> {{item?.fechaFin | appFechaTexto}}</p>
+                        } @else {
+                        <p class="font-normal text-sm">Atención aun sin finalizar</p>
+                        }
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Estado</span>
+                        <p class="font-normal text-sm"> {{item?.estado}}</p>
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Dolor(EVA 0-10)</span>
+                        <p class="font-normal text-sm"> {{item?.evaluacion?.evaValor || 'No especificado'}}</p>
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Eva - Descripcion</span>
+                        <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                            [innerHTML]="item?.evaluacion?.evaDescripcion || 'Sin informacion' | appSafeHtml"></div>
+
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Zonas Trabajadas</span>
+                        @for (item of item?.evaluacion?.regiones; track $index) {
+                        <p class="font-normal text-sm">{{ item.label }} - {{item.detalle}}</p>
+                        }
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Tipo de Tratamiento</span>
+                        @for (item of item?.evaluacion?.tratamiento?.tipos ; track $index) {
+                        <p class="font-normal text-sm">{{ item.label }} - {{item.detalle}}</p>
+                        }
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Tratamiento Aplicado</span>
+                        <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                            [innerHTML]="item?.evaluacion?.tratamiento?.prescripcion || 'Sin informacion' | appSafeHtml ">
+                        </div>
+
+                    </div>
+                    <div>
+                        <span class="font-bold text-sm">Observaciones</span>
+                        <div class="font-normal text-sm wrap-break-word  overflow-wrap-anywhere"
+                            [innerHTML]="item?.evaluacion?.tratamiento?.observaciones | appSafeHtml"></div>
+
+                    </div>
+
+
+                </div>
+            </p-accordion-content>
+        </p-accordion-panel>
+        }
+    </p-accordion>
+</div>
+}

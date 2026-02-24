@@ -1,0 +1,107 @@
+<div class="flex flex-col h-full">
+
+    <article class="bg-[#f7f9fb] rounded-md p-4 md:p-6 gap-4 md:gap-6 flex flex-col xl:grid xl:grid-cols-10">
+        @if (paciente() != null) {
+        <div class="col-span-1 xl:col-span-4 flex flex-row gap-4 items-start">
+            <div class="shrink-0">
+                <img src="imagenes/utilidades/avatar.png" alt="Avatar"
+                    class="rounded-full bg-[#5dc3b7] w-24 h-24 md:w-28 md:h-28 xl:w-32 xl:h-32 object-cover border-4 border-[#5dc3b7] shadow-md" />
+            </div>
+            <div class="flex-1 flex flex-col gap-2 justify-center min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div
+                        class="font-semibold text-[#4a5a6a] text-lg md:text-xl xl:text-xl leading-tight cursor-pointer truncate">
+                        {{ paciente()!.nombres + ' ' + paciente()!.apellidos }}
+                    </div>
+
+                    <button type="button" class="p-1 rounded-full hover:bg-gray-200 cursor-pointer transition"
+                        title="Editar paciente" (click)="abrirDrawerEditarPaciente()">
+                        <i class="pi pi-pencil text-[#4a5a6a]"></i>
+                    </button>
+                </div>
+                <div class="text-sm text-[#7b8ca0] space-y-1">
+                    <div class="text-sm">
+                        <strong>{{paciente()!.documentTypeLabel}}:</strong> {{paciente()!.numeroDocumento}}
+                    </div>
+                    <div class="text-sm">
+                        <strong>Fecha de Nacimiento: </strong>{{paciente()!.fechaNacimiento}}
+                    </div>
+                    <div class="text-sm">
+                        <strong>Edad:</strong> {{paciente()!.fechaNacimiento | appEdad}}
+                    </div>
+                    <div class="text-sm">
+                        <strong>Genero:</strong>
+                        {{paciente()!.gender}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-span-1 xl:col-span-6 w-full">
+            <div class="grid grid-cols-2 gap-3">
+
+                <div class="flex flex-col gap-1 text-center p-3 bg-white rounded-lg shadow-sm">
+                    <div class="text-xs text-[#c2c7d1] font-medium sm:text-sm ">Antecedentes médicos</div>
+                    <div class="font-semibold text-[#4a5a6a] text-xs sm:text-sm line-clamp-2">
+                        {{ paciente()!.historial.antecedentesMedicos || 'Ninguno' }}
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1 text-center p-3 bg-white rounded-lg shadow-sm">
+                    <div class="text-xs text-[#c2c7d1] font-medium sm:text-sm ">Cirugías previas</div>
+                    <div class="font-semibold text-[#4a5a6a] text-xs sm:text-sm  line-clamp-2">
+                        {{ paciente()!.historial.cirugiasPrevias || 'Ninguna' }}
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1 text-center p-3 bg-white rounded-lg shadow-sm">
+                    <div class="text-xs text-[#c2c7d1] font-medium sm:text-sm ">Medicamentos actuales</div>
+                    <div class="font-semibold text-[#4a5a6a] text-xs sm:text-sm  line-clamp-2">
+                        {{ paciente()!.historial.medicamentosActuales || 'Ninguno' }}
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1 text-center p-3 bg-white rounded-lg shadow-sm">
+                    <div class="text-xs text-[#c2c7d1] font-medium sm:text-sm ">Alergias</div>
+                    <div class="font-semibold text-[#4a5a6a] text-xs sm:text-sm  line-clamp-2">
+                        {{ paciente()!.historial.alergias || 'Ninguna' }}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        }
+    </article>
+
+    <div class="flex-1 flex flex-col min-h-0">
+        <p-tabs lazy value="0" class="flex flex-col flex-1 min-h-0">
+            <p-tablist>
+                <p-tab value="0">Historia</p-tab>
+            </p-tablist>
+            <p-tabpanels class="flex-1 min-h-0">
+                <p-tabpanel value="0">
+                    <div class="h-full">
+                        <app-tab-historia-clinica [pacienteHCE]="pacienteHCE()"></app-tab-historia-clinica>
+                        @if (pacienteHCE().length > 0) {
+                        <div class="shrink-0 border-t border-gray-200 bg-white">
+                            <div class="flex justify-center">
+                                <p-paginator (onPageChange)="onPageChange($event)" [first]="first()" [rows]="perPage()"
+                                    [totalRecords]="totalItems()">
+                                </p-paginator>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </p-tabpanel>
+
+            </p-tabpanels>
+        </p-tabs>
+
+    </div>
+</div>
+
+@if(visibleDrawerEditPaciente()){
+<p-drawer header="Información de la Atención" [(visible)]="visibleDrawerEditPaciente" position="right"
+    closeOnEscape=false styleClass="!w-full lg:!w-[30%] xl:!w-[30%] 2xl:!w-[30%]">
+    <app-modal-paciente-editar (editarPaciente)="editarUsuario($event)" [catalogo]="catalogo()" [paciente]="paciente()"></app-modal-paciente-editar>
+</p-drawer>
+}

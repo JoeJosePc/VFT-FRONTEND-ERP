@@ -1,0 +1,16 @@
+<div class="w-full flex items-center justify-center px-4 py-8 overflow-hidden">
+    <div class="w-full max-w-md flex flex-col gap-6">
+        <div class="flex flex-col items-center">
+            <h2 class="text-2xl font-bold text-center mb-6 text-[#5CC2B3]">Software de Gestión Empresarial</h2>
+            <img src="/imagenes/utilidades/logo-vida-fisio.png" alt="Logo Vidafisioterapia"
+                class="object-contain mb-4 w-auto h-20" />
+        </div>
+
+        <div>
+            <h2 class="text-xl font-semibold text-center mb-6">Iniciar sesión</h2>
+            <ng-content>
+                <app-formulario-inicio (pasarFormulario)="iniciarSesion($event)"></app-formulario-inicio>
+            </ng-content>
+        </div>
+    </div>
+</div>

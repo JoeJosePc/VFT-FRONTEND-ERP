@@ -1,0 +1,57 @@
+@if (ctrl() && showErrors()) {
+<ng-container>
+    <div class="text-red-500 text-sm mt-1">
+        @if (ctrl()!.errors?.['required']) {
+        <div>Este campo es obligatorio.</div>
+
+        }
+
+        @if (ctrl()!.errors?.['requiredTrue']) {
+        <div>Debes aceptar para continuar.</div>
+
+        }
+        @if (ctrl()!.errors?.['email']) {
+        <div>El correo no es válido.</div>
+        }
+        @if (ctrl()!.errors?.['minlength']) {
+        <div>
+            Debe tener al menos {{ ctrl()!.errors?.['minlength'].requiredLength }} caracteres
+            (actual: {{ ctrl()!.errors?.['minlength'].actualLength }}).
+        </div>
+        }
+        @if (ctrl()!.errors?.['maxlength']) {
+        <div>
+            No puede superar {{ ctrl()!.errors?.['maxlength'].requiredLength }} caracteres.
+        </div>
+        }
+        @if (ctrl()!.errors?.['min']) {
+        <div>Seleccione una opción válida.</div>
+
+        }
+        @if (ctrl()!.errors?.['max']) {
+        <div>El valor excede el máximo permitido.</div>
+
+        }
+        @if (ctrl()!.errors?.['pattern']) {
+        <div>El formato no es válido.</div>
+
+        }
+        @if (ctrl()!.errors?.['minAge']) {
+        <div>
+            Debe tener al menos {{ ctrl()!.errors?.['minAge'].requiredAge }} años
+            (actual: {{ ctrl()!.errors?.['minAge'].actualAge < 0 ? 0 : ctrl()!.errors?.['minAge'].actualAge }} años).
+        </div>
+        }
+        @if (ctrl()!.errors?.['serverError']) {
+            <div>{{ ctrl()!.errors?.['serverError'] }}</div>
+        }
+
+        @if (ctrl()!.errors?.['specialCharacters']) {
+             <div>
+                No se permiten caracteres especiales
+             </div>
+        }
+
+        </div>
+</ng-container>
+}

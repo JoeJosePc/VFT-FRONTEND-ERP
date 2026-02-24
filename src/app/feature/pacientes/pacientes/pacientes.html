@@ -1,0 +1,90 @@
+<div>
+    <h2 class="text-2xl font-bold text-[#58697F]">Pacientes</h2>
+    <h3 class="text-xl font-semibold text-[#58697F]">Lista de pacientes</h3>
+    <!-- <div class="py-4 flex justify-end">
+        <button pButton label="Agregar Paciente" icon="pi pi-plus"></button>
+    </div> -->
+    <form [formGroup]="form">
+
+        <div class="py-4 grid grid-cols-1 sm:grid-cols-4  gap-4">
+
+            <p-iftalabel>
+                <p-select formControlName="tdoc" [options]="catalogo()?.tiposDocumento || []" optionLabel="label"
+                    optionValue="code" placeholder="Seleccione" [showClear]="true" class="w-full"
+                    inputId="TipoDocumento">
+                </p-select>
+                <label for="TipoDocumento">Tipo Documento</label>
+            </p-iftalabel>
+            <p-iftalabel>
+                <input formControlName="doc" pInputText id="NumeroDocumento" autocomplete="off" class="w-full" />
+                <label for="NumeroDocumento">Numero Documento</label>
+            </p-iftalabel>
+            <p-iftalabel>
+                <input formControlName="nom" pInputText id="NombreApellido" autocomplete="off" class="w-full" />
+                <label for="NombreApellido">Nombre y/o Apellido</label>
+            </p-iftalabel>
+            <div class="grid grid-cols-2 gap-4 m-1">
+                <button pButton icon="pi pi-search" (click)="filtrar()">Filtrar</button>
+                <button pButton icon="pi pi-refresh" (click)="limpiarFiltro()">Limpiar Filtro</button>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="pt-4">
+        @if (pacientes().length > 0) {
+        <p-table [value]="pacientes()" [tableStyle]="{ 'min-width': '10rem' }" showGridlines stripedRows>
+            <ng-template #header>
+                <tr>
+                    <th class="text-center!">Nombres Completo</th>
+                    <th class="text-center!">Tipo de Documento</th>
+                    <th class="text-center!">Numero de documento</th>
+                    <th class="text-center!">Correo</th>
+                    <th class="text-center!">Telefono</th>
+                    <th class="text-center!">Ocupación</th>
+                    <th class="text-center!">Acciones</th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-paciente>
+                <tr>
+                    <td class="text-center!">{{ paciente.nombres }} {{ paciente.apellidos }}</td>
+                    <td class="text-center!">{{ paciente.documentTypeLabel }}</td>
+                    <td class="text-center!">{{ paciente.numeroDocumento }}</td>
+                    <td class="text-center!">{{ paciente.email }}</td>
+                    <td class="text-center!">{{ paciente.telefono }}</td>
+                    <td class="text-center!">{{ paciente.occupationText }}</td>
+                    <td class="flex gap-2 text-center!">
+                        <div class="flex justify-center gap-2 w-full">
+                            <button pButton icon="pi pi-user-edit" class="p-button-rounded p-button-info p-mr-2"
+                                (click)="detallePaciente(paciente.id)"></button>
+                            <button title="Descargar PDF" pButton icon="pi pi-file-pdf"
+                                class="p-button-rounded p-button-danger p-mr-2"
+                                (click)="detallePacientePDF(paciente)"></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+        }@else{
+        <div class="mt-4">
+            <div role="alert"
+                class="flex items-start gap-3 rounded-xl border border-orange-300 bg-orange-50/80 px-4 py-3 text-orange-800 shadow-sm">
+                <i class="pi pi-users text-xl mt-0.5"></i>
+                <div class="leading-tight">
+                    <p class="font-semibold">No hay pacientes que mostrar</p>
+                    <p class="text-sm opacity-90">No se encontraron pacientes con los filtros seleccionados</p>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    @if (pacientes().length > 0) {
+    <div class="shrink-0 border-t border-gray-200 bg-white">
+        <div class="flex justify-center">
+            <p-paginator (onPageChange)="onPageChange($event)" [first]="first()" [rows]="perPage()"
+                [totalRecords]="totalItems()">
+            </p-paginator>
+        </div>
+    </div>
+    }
+</div>

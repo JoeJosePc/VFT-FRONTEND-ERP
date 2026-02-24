@@ -1,0 +1,19 @@
+<div class="flex h-screen  rounded-4xl overflow-hidden">
+  
+  <!-- Imagen izquierda (solo desktop grande) -->
+  <div class="hidden xl:block xl:w-2/3 h-screen">
+    <img 
+      src="/imagenes/utilidades/home-hero.png"
+      alt="fondo"
+      class="h-full w-full object-cover rounded-r-4xl"
+    />
+  </div>
+
+  <!-- Formulario -->
+  <div class="w-full xl:w-1/3 flex items-center justify-center p-6">
+    <div class="w-full max-w-md">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>

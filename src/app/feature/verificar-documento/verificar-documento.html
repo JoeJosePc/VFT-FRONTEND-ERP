@@ -1,0 +1,82 @@
+<!-- verificar-documento.html -->
+<div class="flex items-center justify-center min-h-screen p-4">
+    <p-card class="w-full max-w-2xl shadow-lg border border-gray-300">
+        <!-- Header con título y check -->
+        <div class="flex flex-col items-center pt-8 pb-6">
+            <div [class]="datosValidados()?.hceValida ? 'bg-green-100' : 'bg-red-100'" class="rounded-full p-6 mb-6">
+                <i [class]="datosValidados()?.hceValida ? 'pi pi-check text-green-600' : 'pi pi-times text-red-600'"
+                    class="text-5xl!"></i>
+            </div>
+            <h2 [class]="datosValidados()?.hceValida ? 'text-green-700' : 'text-red-700'" class="text-3xl font-bold">
+                {{ datosValidados()?.hceValida ? 'Resultado válido' : 'Resultado inválido' }}
+            </h2>
+        </div>
+
+        <!-- Contenido -->
+        <div class="space-y-6 px-4">
+            <!-- Fecha de validación -->
+            <div >
+                <p class="text-base text-gray-600 mb-2 font-semibold">Fecha de validación</p>
+                <p class="text-base font-medium text-gray-800">{{ fechaValidacion() }}</p>
+            </div>
+            <p-divider />
+
+            <!-- Documento validado -->
+            <div >
+                <p class="text-base text-gray-600 mb-2 font-semibold">Documento validado</p>
+                <p class="text-base text-gray-800">
+                    {{ datosValidados()?.resultadoValidacion || 'Documento Alterado' }}
+                </p>
+            </div>
+            <p-divider />
+
+            <!-- Integridad -->
+            <div >
+                <p class="text-base text-gray-600 mb-2 font-semibold">Integridad</p>
+                <p class="text-base text-gray-800">
+                    {{ datosValidados()?.hceValida
+                    ? 'La integridad del documento es válida.'
+                    : 'La integridad del documento no pudo ser verificada.' }}
+                </p>
+            </div>
+            <p-divider />
+
+            <!-- Observaciones -->
+            <div >
+                <p class="text-base text-gray-600 mb-2 font-semibold">Observaciones</p>
+                <p class="text-base text-gray-800">
+                    {{ datosValidados()?.hceValida
+                    ? 'La información proporcionada es correcta.'
+                    : 'El documento no cumple con los requisitos de validación.' }}
+                </p>
+            </div>
+        </div>
+        <p-divider />
+
+        <!-- Footer -->
+        <div class="mt-6 px-4">
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <div class="flex items-start gap-3 mb-3">
+                    <i class="pi pi-building text-green-700 text-xl mt-1"></i>
+                    <span class="text-green-700 font-semibold text-base leading-relaxed">
+                        VIDA FISIOTERAPIA CIENCIA DEL MOVIMIENTO E.I.R.L. - 20603621302
+                    </span>
+                </div>
+                @if(datosValidados()?.numeroDocumento) {
+                <div class="text-base text-gray-700 ml-8">
+                    <p><strong>Número de Documento:</strong> {{ datosValidados()?.numeroDocumento }}</p>
+                </div>
+                }
+            </div>
+            <p-divider />
+
+            <!-- Información adicional -->
+            <div class="mt-6 pt-4  text-center">
+                <p class="text-sm text-gray-500">
+                    Generado por: Sistema de Verificación de Documentos
+                </p>
+                <p class="text-xs text-gray-400 mt-1">v1.0.0</p>
+            </div>
+        </div>
+    </p-card>
+</div>

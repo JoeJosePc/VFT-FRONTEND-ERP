@@ -1,0 +1,85 @@
+<form [formGroup]="form" (ngSubmit)="enviarFormulario()">
+    <div class="grid grid-cols-1 gap-4">
+        <p-iftalabel>
+            <p-select [options]="catalogo()?.tiposDocumento" optionLabel="label" optionValue="code"
+                formControlName="documentTypeCode" placeholder="Seleccione si realiza actividad física"
+                class="w-full" id="tiposDocumento" />
+            <label for="tiposDocumento">Tipo de Documento</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="numeroDocumento" pInputText id="numeroDocumento" autocomplete="off" class="w-full" />
+            <label for="numeroDocumento">Numero de Documento</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="nombres" pInputText id="nombres" autocomplete="off" class="w-full" />
+            <label for="nombres">Nombres</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="apellidos" pInputText id="apellidos" autocomplete="off" class="w-full" />
+            <label for="apellidos">Apellidos</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <p-select [options]="catalogo()?.tiposGenero" optionLabel="label" optionValue="code"
+                formControlName="genderCode" placeholder="Seleccione si realiza actividad física" class="w-full" id="generos"/>
+            <label for="generos">Genero</label>
+        </p-iftalabel>
+       <p-iftalabel>
+    <p-datepicker 
+        [maxDate]="maxDate" 
+        appendTo="body" 
+        placeholder="Seleccione fecha de nacimiento" 
+        dateFormat="dd/mm/yy"
+        formControlName="fechaNacimiento" 
+        class="w-full" 
+        [showIcon]="true" />
+    <label for="fechaNacimiento">Fecha Nacimiento</label>
+</p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="telefono" pInputText id="telefono" autocomplete="off" class="w-full" />
+            <label for="telefono">Telefono</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="email" pInputText id="email" autocomplete="off" class="w-full" />
+            <label for="email">Email</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <p-select [options]="catalogo()?.tiposOcupacion" optionLabel="label" optionValue="code" id="occupationId"
+                formControlName="occupationId" placeholder="Seleccione si realiza actividad física" class="w-full" />
+            <label for="occupationId">Ocupacion</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="direccion" pInputText id="direccion" autocomplete="off" class="w-full" />
+            <label for="direccion">Direccion</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="distrito" pInputText id="distrito" autocomplete="off" class="w-full" />
+            <label for="distrito">Distrito</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="distritoTrabajo" pInputText id="distritoTrabajo" autocomplete="off" class="w-full" />
+            <label for="distritoTrabajo">Distrito Trabajo</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="naturalDe" pInputText id="naturalDe" autocomplete="off" class="w-full" />
+            <label for="naturalDe">Natural De</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="alergias" pInputText id="alergias" autocomplete="off" class="w-full" />
+            <label for="alergias">Alergias</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="antecedentesMedicos" pInputText id="antecedentesMedicos" autocomplete="off" class="w-full" />
+            <label for="antecedentesMedicos">Antecedentes Medicos</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="cirugiasPrevias" pInputText id="cirugiasPrevias" autocomplete="off" class="w-full" />
+            <label for="cirugiasPrevias">Cirugias Previas</label>
+        </p-iftalabel>
+        <p-iftalabel>
+            <input formControlName="medicamentosActuales" pInputText id="medicamentosActuales" autocomplete="off" class="w-full" />
+            <label for="medicamentosActuales">Medicamentos Actuales</label>
+        </p-iftalabel>
+
+        <button type="submit" pButton icon="pi pi-save" label="Editar Información" class="w-full!"></button>
+    </div>
+</form>

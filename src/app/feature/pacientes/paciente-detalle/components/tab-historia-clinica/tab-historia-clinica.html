@@ -1,0 +1,60 @@
+@if (pacienteHCE().length > 0) {
+<p-table [value]="pacienteHCE()" [tableStyle]="{ 'min-width': '50rem' }" showGridlines stripedRows>
+    <ng-template #header>
+        <tr>
+            <th class="text-center!">Fecha de Inicio</th>
+            <th class="text-center!">Fecha de Fin</th>
+            <th class="text-center!">Terapeuta</th>
+            <th class="text-center!">Estado</th>
+            <th class="text-center!">Modalidad</th>
+            <th class="text-center!">Acciones</th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-product>
+        <tr>
+            <td class="text-center!">{{ product.fechaInicio | appFechaTexto}}</td>
+            <td class="text-center!"> {{ product.fechaFin | appFechaTexto}}</td>
+            <td class="text-center!">{{ product.terapeuta.nombreCompleto }}</td>
+             <td class="text-center!">
+                <div class="flex flex-wrap gap-2 justify-center items-center">
+                    @if(product.estado === "ATENDIDA"){
+                        <p-badge value="ATENDIDA" severity="success" />
+                        @if(product.alta === null){
+                            <p-badge value="EN PROCESO" severity="danger" />
+                        }@else if (product.alta.generar === false) {
+                            <p-badge value="SIN ALTA" severity="warn" />
+                        }@else if (product.alta.generar === true) {
+                            <p-badge value="CON ALTA" severity="success" />
+                        }
+                    }@else if (product.estado === "EN_LLAMADA") {
+                        <p-badge value="EN LLAMADA" severity="danger" />
+                    }@else if (product.estado === "EN_PROCESO") {
+                        <p-badge value="EN PROCESO" severity="warn" />
+                    }@else if (product.estado === "ATENDIDA_PARCIAL") {
+                        <p-badge value="ATENDIDA PARCIAL" severity="success" />
+                    }
+                </div>
+            </td>
+            <td class="text-center!">
+                {{product.modoLabel}}
+            </td>
+            <td class="text-center!">
+                <button pButton icon="pi pi-file-arrow-up" class="p-button-rounded p-button-info p-mr-2"
+                    (click)="abrirDetalleHistoria(product)"></button>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>
+}@else {
+<div>
+    No se encontro información
+</div>
+}
+
+
+@if (visualizarDrawer()) {
+<p-drawer header="Información de la Atención" [(visible)]="visualizarDrawer" position="right" closeOnEscape=false
+    styleClass="!w-full lg:!w-full xl:!w-full 2xl:!w-[55%]">
+    <app-detalle-atencion [atencionSeleccionada]="atencionSeleccionada()"></app-detalle-atencion>
+</p-drawer>
+}

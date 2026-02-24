@@ -1,0 +1,40 @@
+@if (isOpen()) {
+<div class="fixed inset-0 bg-black/40! z-40 md:hidden" (click)="closeOnMobile()"></div>
+
+}
+<aside class="
+    fixed inset-y-0 left-0 z-500 w-65 bg-white border-slate-200 flex flex-col border-r 
+    transform transition-transform duration-300
+    md:static md:translate-x-0 md:z-auto md:shadow-none
+    md:h-full md:shrink-0
+  " [class.-translate-x-full]="!isOpen()" [class.translate-x-0]="isOpen()">
+    <div class="flex flex-col justify-between h-screen">
+        <div>
+            <div class="flex items-center justify-center p-6  border-slate-100">
+                <a routerLink="/" class="block justify-center">
+                    <img src="/imagenes/utilidades/logo-vida-fisio.png" alt="logo" class="w-44 object-contain" />
+                </a>
+            </div>
+            <nav class="flex-1 overflow-y-auto p-2">
+                <ul class="space-y-3">
+                    @for (item of navItems; track $index) {
+                    <li>
+                        <a [routerLink]="item.ruta" routerLinkActive="bg-[#5CC2B34A] text-slate-900"
+                            class="flex items-center gap-3 p-4 mb-4  rounded-lg text-slate-700  hover:bg-slate-50 transition-colors"
+                            (click)="closeOnMobile()">
+                            <i [class]="item.icono + ' text-[#5CC2B3] text-lg'"></i>
+                            <span class="text-ms font-medium">{{ item.label }}</span>
+                        </a>
+                    </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+        <!-- <div class="py-10 px-2 border-t flex flex-col  border-slate-100 text-xs text-slate-500">
+            <span class="text-[#BFB5B5] text-base text-center">¿Tienes alguna duda o inconveniente?</span>
+            <span class="text-[#BFB5B5] text-base text-center">Contactanos Aló Soporte:</span>
+            <a href="tel:+5111234567" class="text-[#5CC2B3] font-semibold text-lg text-center">Whatsapp +51
+                956144598</a>
+        </div> -->
+    </div>
+</aside>
